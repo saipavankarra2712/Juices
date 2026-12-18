@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juice Palace — Freshly Pressed Juices</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="loader" id="loader" aria-hidden="false">
+    <div class="loader-glow-line"></div>
+    <div class="loader-sparkles" id="loaderSparkles"></div>
+    <div class="loader-inner">
+      <div class="loader-emblem">
+        <div class="loader-ring"></div>
+        <svg class="loader-juice-svg" viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+          <path d="M27 32 L22 14 L13 11" fill="none" stroke="#ffd36b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M20 26 L44 26 L41 52 C40.5 54.5, 38.5 56, 36 56 L28 56 C25.5 56, 23.5 54.5, 23 52 Z" fill="rgba(255,255,255,0.14)" stroke="#fff4e8" stroke-width="3" stroke-linejoin="round"/>
+          <path class="loader-wave" d="M22 36 Q27 33, 32 36 T42 36 L40 52 C39.5 54, 38 55, 36 55 L28 55 C26 55, 24.5 54, 24 52 Z" fill="#ffb347"/>
+          <circle class="loader-drop" cx="35" cy="18" r="2.5" fill="#ffd36b"/>
+        </svg>
+      </div>
+      <div class="loader-title">Juice <span>Palace</span></div>
+      <div class="loader-tagline">Crafting Refreshing Moments</div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+  </div>
+
+  <div class="juice-page" id="juicePage">
+    <header class="navbar" id="top">
+      <a href="#top" class="brand-logo">Juice <span>Palace.</span></a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#top" class="active">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="mobile-nav-login" id="mobileLoginBtn" type="button">Login</button>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-login" id="openLoginBtn" type="button">Login</button>
+        <button class="btn-order" id="openOrderBtn" type="button">
+          Order Now
+          <span class="cart-badge" id="cartBadge" hidden>0</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >☰</button>
+      </div>
+    </header>
+    <section class="hero" id="home">
+      <div class="ingredient-decoration ingredient-decoration-left" id="ingredientLeft" aria-hidden="true"></div>
+      <div class="ingredient-decoration ingredient-decoration-right" id="ingredientRight" aria-hidden="true"></div>
+
+      <div class="hero-content" id="heroContent">
+        <p class="hero-eyebrow">JUICE PALACE · FRESHLY PRESSED</p>
+        <h1 id="heroTitle">Pulpy Grape</h1>
+        <p class="hero-description" id="heroDescription">
+          Juicy Concord grapes crushed with real tender fruit pulp and natural nectar.<br />
+          Experience rich velvety sweetness in every pulpy sip.
+        </p>
+      </div>
+
+      <button class="mobile-order" id="mobileExploreBtn" type="button">
+        EXPLORE OUR JUICES ↗
+      </button>
+
+      <div class="juice-stage" id="juiceStage">
+        <div class="outer-ring"></div>
+        <div class="middle-ring"></div>
+        <div class="inner-ring"></div>
+
+        <svg class="orbit-text" viewBox="0 0 500 500" aria-hidden="true">
+          <defs>
+            <path
+              id="juiceOrbitPath"
+              d="M 250, 250 m -208, 0 a 208,208 0 1,1 416,0 a 208,208 0 1,1 -416,0"
+            />
+          </defs>
+          <text>
+            <textPath id="orbitTextPath" href="#juiceOrbitPath" startOffset="0%">
+              PULPY GRAPE • REAL FRUIT PULP • ANTIOXIDANTS • PULPY GRAPE • REAL FRUIT PULP • ANTIOXIDANTS •
+            </textPath>
+          </text>
+        </svg>
+
+        <div class="juice-photo" id="heroAnimationStage"></div>
+      </div>
+
+      <button class="slider-arrow arrow-left" id="prevSlideBtn" type="button" aria-label="Previous juice">‹</button>
+      <button class="slider-arrow arrow-right" id="nextSlideBtn" type="button" aria-label="Next juice">›</button>
+
+      <div class="side-info side-info-left" id="slideCounter">01 — 05 / JUICE COLLECTION</div>
+      <div class="floating-label">HANDCRAFTED WITH LOVE · PRESSED FRESH EVERY DAY</div>
+      <div class="side-info side-info-right">TASTE THE FRESHNESS</div>
+
+      <div class="slide-count" id="slideDots" role="tablist" aria-label="Juice slides"></div>
+    </section>
+
+    <section class="content-section" id="menu">
+      <h2 class="section-heading">Our Juice <span>Menu</span></h2>
+      <p class="section-subtitle">
+        Discover our freshly cold-pressed juices, made with orchard-fresh fruits and vibrant natural flavours.
+      </p>
+
+      <div class="menu-cards" id="menuCards"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <div class="about-gallery" id="aboutGallery" aria-label="Freshly pressed fruit juices showcase"></div>
+        <div class="about-text">
+          <div class="about-eyebrow">OUR STORY</div>
+          <h2>About <span>Juice Palace</span></h2>
+          <p>
+            Welcome to Juice Palace, where every glass of pulpy grape, crisp apple, creamy banana, zesty orange and
+            sweet sapota is crafted with passion, freshness and love.
+          </p>
+          <p>
+            From orchard-picked apples and sun-ripened oranges to farm-fresh sapota and velvety bananas, every pour is
+            blended fresh to give you pure, vibrant refreshment.
+          </p>
+          <a href="#menu" class="about-btn">EXPLORE OUR MENU ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="contact">
+      <h2 class="section-heading">Contact <span>Us</span></h2>
+      <div class="contact-info">
+        <div><strong>Location:</strong> HSR Layout , India</div>
+        <div><strong>Phone:</strong> +91 8522965119</div>
+        <div><strong>Email:</strong> pavankarra2712@gmail.com</div>
+        <div><strong>Opening Hours:</strong> 8:00 AM - 10:00 PM</div>
+      </div>
+    </section>
+    <footer class="footer">
+      © 2026 Juice Palace. All Rights Reserved.
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true" role="dialog" aria-labelledby="orderModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h3 class="modal-title" id="orderModalTitle">Your Juice <span>Order</span></h3>
+      <p class="modal-subtitle">Freshly cold-pressed to order and chilled to perfection.</p>
+
+      <div class="order-items" id="orderItems"></div>
+
+      <div class="order-summary">
+        <span>Total</span>
+        <span id="orderTotal">₹0</span>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="customerName">Your Name</label>
+          <input id="customerName" type="text" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Phone Number</label>
+          <input id="customerPhone" type="tel" placeholder="+91 98765 43210" required />
+        </div>
+        <button class="modal-submit-btn" type="submit">Place Fresh Order ↗</button>
+      </form>
+      <div class="modal-feedback" id="orderFeedback" hidden></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="loginModal" aria-hidden="true" role="dialog" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close modal">✕</button>
+      <h3 class="modal-title" id="loginModalTitle">Welcome <span>Back</span></h3>
+      <p class="modal-subtitle">Sign in to reorder your favourite cold-pressed juices.</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+        </div>
+        <button class="modal-submit-btn" type="submit">Sign In ↗</button>
+      </form>
+      <div class="modal-feedback" id="loginFeedback" hidden></div>
+    </div>
+  </div>
+
+  <script src="animations.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
